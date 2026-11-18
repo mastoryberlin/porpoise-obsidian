@@ -16,3 +16,29 @@ Implement this feature still missing from the Task Graph feature: path-based fil
 			- yes ->set task status to "Blocked"
 			- no ->set task status to "In progress"
 	- no ->set task status to "Pending"
+
+# status-based filters [#3](https://github.com/mastoryberlin/porpoise-obsidian/issues/3)
+Implement this feature still missing from the Task Graph feature: path-based filtering works nicely, but the status-based filters don't work (didn't so in the original plugin either!). Determine a task's status according to the following algorithm:
+- does task title end with a link to a GitHub issue?
+	- yes -> check issue status on GH using Octokit! Is the issue closed?
+		- yes ->set task status to "Finished"
+		- no ->does it have an incoming connector marking it as dependent on another task in the graph,  *OR*  does it have unresolved "blocked by" dependencies set on GH?
+			- yes ->set task status to "Blocked"
+			- no ->set task status to "In progress"
+	- no ->set task status to "Pending"
+
+# show all tasks in `_done.md` as Finished regardless of their GH issue status [#7](https://github.com/mastoryberlin/porpoise-obsidian/issues/7)
+
+
+# fix: need to drag twice in order to move a node to a different position [#6](https://github.com/mastoryberlin/porpoise-obsidian/issues/6)
+
+
+# on nodes with linked GH issues, display the link outside the title [#8](https://github.com/mastoryberlin/porpoise-obsidian/issues/8)
+- on any change to connector lines, iterate through all pairs of nodes that have newly become connected/unconnected by the user operation
+- if a pair has a link to a GitHub issue on both nodes, use Octokit to update their mutual `blockedBy` relationship accordingly:
+	-
+
+# add one-click convenience features for graph nodes [#9](https://github.com/mastoryberlin/porpoise-obsidian/issues/9)
+1. clicking the "task checkbox" should toggle the task's location between {original-note} and `_done.md`, effectively toggling its status as well
+2. move the GH issue link (when it exists) to the left of the file source link (bottom-right corner of task nodes)
+3. when there is *no* GH issue link present, display a button (looking similar to the GH link) labeled "Mark as ready" that quickly appends an exclamation mark `!` to the end of the task title so the task gets picked up by `por prep` / `por watch`; and while it hasn't been picked up yet, relabel the button "Mark as not ready" and have it remove that character from the title

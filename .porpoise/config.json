@@ -110,6 +110,11 @@
             "type": "string",
             "$ref": "#/definitions/assignee"
           }
+        },
+        "immediate": {
+          "default": false,
+          "description": "Set to immediately spawn an Orca agent session (via `orca worktree create`) for each issue right after `por prep` / `por watch` created it and moved its task section below the delimiter.",
+          "type": "boolean"
         }
       },
       "additionalProperties": false
