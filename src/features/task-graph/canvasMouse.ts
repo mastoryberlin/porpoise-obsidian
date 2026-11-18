@@ -40,6 +40,17 @@ function asReactMouseEvent(event: MouseEvent, currentTarget: HTMLElement): React
     }) as unknown as ReactMouseEvent;
 }
 
+/**
+ * Resolve the edge id behind an edge DOM element. React Flow (v11) tags edge
+ * groups only with `data-testid="rf__edge-<id>"` (unlike nodes, which carry
+ * `data-id`), so read the id from there; `data-id` is kept as a fallback.
+ */
+function edgeIdFromElement(edgeElement: Element): string | null {
+    const testId = edgeElement.getAttribute('data-testid');
+    if (testId?.startsWith('rf__edge-')) return testId.slice('rf__edge-'.length);
+    return edgeElement.getAttribute('data-id');
+}
+
 export function registerCanvasMouseHandling(container: HTMLElement, handlers: CanvasMouseHandlers): () => void {
     let press: { button: number; x: number; y: number } | null = null;
 
@@ -83,7 +94,8 @@ export function registerCanvasMouseHandling(container: HTMLElement, handlers: Ca
         }
         const edgeElement = target?.closest('.react-flow__edge');
         if (edgeElement) {
-            const edge = handlers.getEdges().find(item => item.id === edgeElement.getAttribute('data-id'));
+            const edgeId = edgeIdFromElement(edgeElement);
+            const edge = edgeId ? handlers.getEdges().find(item => item.id === edgeId) : undefined;
             if (edge) {
                 handlers.onEdgeContextMenu(menuEvent, edge);
                 return;
