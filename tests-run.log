@@ -1,0 +1,433 @@
+SECTION ISSUE_REANCHOR_CONNECTORS_RED
+Date: 2026-12-21T23:17:22Z
+# base: 0659d7d9b270d676fe3463e54a6db9038bced5a6
+node v24.17.0
+id -u: 1000
+coverage: reasoned from the diff - the RED diff has no production file (tests + harness config only)
+
+=== npm test ===
+$ npm test
+2026-12-21T23:17:22Z
+
+> porpoise@0.1.16 test
+> node --test --test-reporter=tap test/*.test.ts
+
+TAP version 13
+# Subtest: A6 id rule + normalization
+not ok 1 - A6 id rule + normalization
+  ---
+  duration_ms: 0.861974
+  type: 'test'
+  location: '/home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/test/task-identity.test.ts:4:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find module '/home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/src/features/task-graph/taskIdentity.ts' imported from /home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/test/task-identity.test.ts"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    finalizeResolution (node:internal/modules/esm/resolve:271:11)
+    moduleResolve (node:internal/modules/esm/resolve:865:10)
+    defaultResolve (node:internal/modules/esm/resolve:992:11)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+    #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+    ModuleLoader.resolveSync (node:internal/modules/esm/loader:740:52)
+    #resolve (node:internal/modules/esm/loader:673:17)
+    ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:593:35)
+    node:internal/modules/esm/loader:622:32
+    TracingChannel.tracePromise (node:diagnostics_channel:362:14)
+  ...
+# Subtest: A1 title gains the issue link
+not ok 2 - A1 title gains the issue link
+  ---
+  duration_ms: 0.957312
+  type: 'test'
+  location: '/home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/test/task-reanchor.test.ts:28:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find module '/home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/src/features/task-graph/taskReanchor.ts' imported from /home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/test/task-reanchor.test.ts"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    finalizeResolution (node:internal/modules/esm/resolve:271:11)
+    moduleResolve (node:internal/modules/esm/resolve:865:10)
+    defaultResolve (node:internal/modules/esm/resolve:992:11)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+    #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+    ModuleLoader.resolveSync (node:internal/modules/esm/loader:740:52)
+    #resolve (node:internal/modules/esm/loader:673:17)
+    ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:593:35)
+    node:internal/modules/esm/loader:622:32
+    TracingChannel.tracePromise (node:diagnostics_channel:362:14)
+  ...
+# Subtest: A2 link updated
+not ok 3 - A2 link updated
+  ---
+  duration_ms: 0.295806
+  type: 'test'
+  location: '/home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/test/task-reanchor.test.ts:39:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find module '/home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/src/features/task-graph/taskReanchor.ts' imported from /home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/test/task-reanchor.test.ts"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    finalizeResolution (node:internal/modules/esm/resolve:271:11)
+    moduleResolve (node:internal/modules/esm/resolve:865:10)
+    defaultResolve (node:internal/modules/esm/resolve:992:11)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+    #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+    ModuleLoader.resolveSync (node:internal/modules/esm/loader:740:52)
+    #resolve (node:internal/modules/esm/loader:673:17)
+    ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:593:35)
+    node:internal/modules/esm/loader:622:32
+    TracingChannel.tracePromise (node:diagnostics_channel:362:14)
+  ...
+# Subtest: A3 bang removed, same title
+not ok 4 - A3 bang removed, same title
+  ---
+  duration_ms: 0.228391
+  type: 'test'
+  location: '/home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/test/task-reanchor.test.ts:48:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find module '/home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/src/features/task-graph/taskReanchor.ts' imported from /home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/test/task-reanchor.test.ts"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    finalizeResolution (node:internal/modules/esm/resolve:271:11)
+    moduleResolve (node:internal/modules/esm/resolve:865:10)
+    defaultResolve (node:internal/modules/esm/resolve:992:11)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+    #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+    ModuleLoader.resolveSync (node:internal/modules/esm/loader:740:52)
+    #resolve (node:internal/modules/esm/loader:673:17)
+    ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:593:35)
+    node:internal/modules/esm/loader:622:32
+    TracingChannel.tracePromise (node:diagnostics_channel:362:14)
+  ...
+# Subtest: A4 real rename
+not ok 5 - A4 real rename
+  ---
+  duration_ms: 0.222538
+  type: 'test'
+  location: '/home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/test/task-reanchor.test.ts:59:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find module '/home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/src/features/task-graph/taskReanchor.ts' imported from /home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/test/task-reanchor.test.ts"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    finalizeResolution (node:internal/modules/esm/resolve:271:11)
+    moduleResolve (node:internal/modules/esm/resolve:865:10)
+    defaultResolve (node:internal/modules/esm/resolve:992:11)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+    #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+    ModuleLoader.resolveSync (node:internal/modules/esm/loader:740:52)
+    #resolve (node:internal/modules/esm/loader:673:17)
+    ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:593:35)
+    node:internal/modules/esm/loader:622:32
+    TracingChannel.tracePromise (node:diagnostics_channel:362:14)
+  ...
+# Subtest: A5 cross-file move, later update
+not ok 6 - A5 cross-file move, later update
+  ---
+  duration_ms: 0.221328
+  type: 'test'
+  location: '/home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/test/task-reanchor.test.ts:72:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find module '/home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/src/features/task-graph/taskReanchor.ts' imported from /home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/test/task-reanchor.test.ts"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    finalizeResolution (node:internal/modules/esm/resolve:271:11)
+    moduleResolve (node:internal/modules/esm/resolve:865:10)
+    defaultResolve (node:internal/modules/esm/resolve:992:11)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+    #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+    ModuleLoader.resolveSync (node:internal/modules/esm/loader:740:52)
+    #resolve (node:internal/modules/esm/loader:673:17)
+    ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:593:35)
+    node:internal/modules/esm/loader:622:32
+    TracingChannel.tracePromise (node:diagnostics_channel:362:14)
+  ...
+# Subtest: A7 ambiguity
+not ok 7 - A7 ambiguity
+  ---
+  duration_ms: 0.860654
+  type: 'test'
+  location: '/home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/test/task-reanchor.test.ts:85:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find module '/home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/src/features/task-graph/taskReanchor.ts' imported from /home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/test/task-reanchor.test.ts"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    finalizeResolution (node:internal/modules/esm/resolve:271:11)
+    moduleResolve (node:internal/modules/esm/resolve:865:10)
+    defaultResolve (node:internal/modules/esm/resolve:992:11)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+    #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+    ModuleLoader.resolveSync (node:internal/modules/esm/loader:740:52)
+    #resolve (node:internal/modules/esm/loader:673:17)
+    ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:593:35)
+    node:internal/modules/esm/loader:622:32
+    TracingChannel.tracePromise (node:diagnostics_channel:362:14)
+  ...
+# Subtest: A8 bound
+not ok 8 - A8 bound
+  ---
+  duration_ms: 0.267307
+  type: 'test'
+  location: '/home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/test/task-reanchor.test.ts:108:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find module '/home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/src/features/task-graph/taskReanchor.ts' imported from /home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/test/task-reanchor.test.ts"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    finalizeResolution (node:internal/modules/esm/resolve:271:11)
+    moduleResolve (node:internal/modules/esm/resolve:865:10)
+    defaultResolve (node:internal/modules/esm/resolve:992:11)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+    #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+    ModuleLoader.resolveSync (node:internal/modules/esm/loader:740:52)
+    #resolve (node:internal/modules/esm/loader:673:17)
+    ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:593:35)
+    node:internal/modules/esm/loader:622:32
+    TracingChannel.tracePromise (node:diagnostics_channel:362:14)
+  ...
+# Subtest: A9 no-op + undefined previous
+not ok 9 - A9 no-op + undefined previous
+  ---
+  duration_ms: 0.25958
+  type: 'test'
+  location: '/home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/test/task-reanchor.test.ts:121:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find module '/home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/src/features/task-graph/taskReanchor.ts' imported from /home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/test/task-reanchor.test.ts"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    finalizeResolution (node:internal/modules/esm/resolve:271:11)
+    moduleResolve (node:internal/modules/esm/resolve:865:10)
+    defaultResolve (node:internal/modules/esm/resolve:992:11)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+    #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+    ModuleLoader.resolveSync (node:internal/modules/esm/loader:740:52)
+    #resolve (node:internal/modules/esm/loader:673:17)
+    ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:593:35)
+    node:internal/modules/esm/loader:622:32
+    TracingChannel.tracePromise (node:diagnostics_channel:362:14)
+  ...
+# Subtest: A10 applyReanchor
+not ok 10 - A10 applyReanchor
+  ---
+  duration_ms: 0.266877
+  type: 'test'
+  location: '/home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/test/task-reanchor.test.ts:150:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find module '/home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/src/features/task-graph/taskReanchor.ts' imported from /home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/test/task-reanchor.test.ts"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    finalizeResolution (node:internal/modules/esm/resolve:271:11)
+    moduleResolve (node:internal/modules/esm/resolve:865:10)
+    defaultResolve (node:internal/modules/esm/resolve:992:11)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+    #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+    ModuleLoader.resolveSync (node:internal/modules/esm/loader:740:52)
+    #resolve (node:internal/modules/esm/loader:673:17)
+    ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:593:35)
+    node:internal/modules/esm/loader:622:32
+    TracingChannel.tracePromise (node:diagnostics_channel:362:14)
+  ...
+# Subtest: A11 wiring greps on main.ts
+not ok 11 - A11 wiring greps on main.ts
+  ---
+  duration_ms: 0.856153
+  type: 'test'
+  location: '/home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/test/task-reanchor.test.ts:166:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    3 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 3
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/test/task-reanchor.test.ts:170:2)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1306:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+    Test.postRun (node:internal/test_runner/test:1447:19)
+    Test.run (node:internal/test_runner/test:1372:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 0
+# fail 11
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 87.585793
+exit code: 1
+
+=== npm run build ===
+$ npm run build
+2026-12-21T23:17:23Z
+
+> porpoise@0.1.16 build
+> tsc -noEmit -skipLibCheck && node esbuild.config.mjs production
+
+test/task-identity.test.ts(5,62): error TS2307: Cannot find module '../src/features/task-graph/taskIdentity.ts' or its corresponding type declarations.
+test/task-reanchor.test.ts(29,43): error TS2307: Cannot find module '../src/features/task-graph/taskReanchor.ts' or its corresponding type declarations.
+test/task-reanchor.test.ts(40,43): error TS2307: Cannot find module '../src/features/task-graph/taskReanchor.ts' or its corresponding type declarations.
+test/task-reanchor.test.ts(49,43): error TS2307: Cannot find module '../src/features/task-graph/taskReanchor.ts' or its corresponding type declarations.
+test/task-reanchor.test.ts(60,43): error TS2307: Cannot find module '../src/features/task-graph/taskReanchor.ts' or its corresponding type declarations.
+test/task-reanchor.test.ts(73,43): error TS2307: Cannot find module '../src/features/task-graph/taskReanchor.ts' or its corresponding type declarations.
+test/task-reanchor.test.ts(86,43): error TS2307: Cannot find module '../src/features/task-graph/taskReanchor.ts' or its corresponding type declarations.
+test/task-reanchor.test.ts(109,43): error TS2307: Cannot find module '../src/features/task-graph/taskReanchor.ts' or its corresponding type declarations.
+test/task-reanchor.test.ts(122,58): error TS2307: Cannot find module '../src/features/task-graph/taskReanchor.ts' or its corresponding type declarations.
+test/task-reanchor.test.ts(151,41): error TS2307: Cannot find module '../src/features/task-graph/taskReanchor.ts' or its corresponding type declarations.
+exit code: 2
+
+=== npm run lint ===
+$ npm run lint
+2026-12-21T23:17:25Z
+
+> porpoise@0.1.16 lint
+> eslint .
+
+
+/home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/src/features/task-graph/settings.ts
+  7:14  warning  This PluginSettingTab does not implement getSettingDefinitions(); its settings will not appear in Obsidian's settings search for users on 1.13.0 or later. Consider adopting the declarative settings API  obsidianmd/settings-tab/prefer-setting-definitions
+
+/home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/src/settings.ts
+  12:14  warning  This PluginSettingTab does not implement getSettingDefinitions(); its settings will not appear in Obsidian's settings search for users on 1.13.0 or later. Consider adopting the declarative settings API  obsidianmd/settings-tab/prefer-setting-definitions
+
+/home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/test/task-identity.test.ts
+   5:8   error  Unsafe assignment of an `any` value  @typescript-eslint/no-unsafe-assignment
+   7:8   error  Unsafe assignment of an `any` value  @typescript-eslint/no-unsafe-assignment
+   7:22  error  Unsafe call of an `any` typed value  @typescript-eslint/no-unsafe-call
+  10:8   error  Unsafe assignment of an `any` value  @typescript-eslint/no-unsafe-assignment
+  10:22  error  Unsafe call of an `any` typed value  @typescript-eslint/no-unsafe-call
+  13:8   error  Unsafe assignment of an `any` value  @typescript-eslint/no-unsafe-assignment
+  13:22  error  Unsafe call of an `any` typed value  @typescript-eslint/no-unsafe-call
+  16:8   error  Unsafe assignment of an `any` value  @typescript-eslint/no-unsafe-assignment
+  16:22  error  Unsafe call of an `any` typed value  @typescript-eslint/no-unsafe-call
+  19:8   error  Unsafe assignment of an `any` value  @typescript-eslint/no-unsafe-assignment
+  19:24  error  Unsafe call of an `any` typed value  @typescript-eslint/no-unsafe-call
+  22:8   error  Unsafe assignment of an `any` value  @typescript-eslint/no-unsafe-assignment
+  22:24  error  Unsafe call of an `any` typed value  @typescript-eslint/no-unsafe-call
+  25:8   error  Unsafe assignment of an `any` value  @typescript-eslint/no-unsafe-assignment
+  25:24  error  Unsafe call of an `any` typed value  @typescript-eslint/no-unsafe-call
+  28:8   error  Unsafe assignment of an `any` value  @typescript-eslint/no-unsafe-assignment
+  28:24  error  Unsafe call of an `any` typed value  @typescript-eslint/no-unsafe-call
+
+/home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/test/task-reanchor.test.ts
+   29:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+   30:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+   30:18  error  Unsafe construction of an `any` typed value          @typescript-eslint/no-unsafe-call
+   33:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+   33:52  error  Unsafe call of an `any` typed value                  @typescript-eslint/no-unsafe-call
+   33:60  error  Unsafe member access .update on an `any` value       @typescript-eslint/no-unsafe-member-access
+   35:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+   35:30  error  Unsafe call of an `any` typed value                  @typescript-eslint/no-unsafe-call
+   35:38  error  Unsafe member access .orphanCount on an `any` value  @typescript-eslint/no-unsafe-member-access
+   40:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+   41:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+   41:18  error  Unsafe construction of an `any` typed value          @typescript-eslint/no-unsafe-call
+   44:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+   44:52  error  Unsafe call of an `any` typed value                  @typescript-eslint/no-unsafe-call
+   44:60  error  Unsafe member access .update on an `any` value       @typescript-eslint/no-unsafe-member-access
+   49:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+   50:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+   50:18  error  Unsafe construction of an `any` typed value          @typescript-eslint/no-unsafe-call
+   53:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+   53:52  error  Unsafe call of an `any` typed value                  @typescript-eslint/no-unsafe-call
+   53:60  error  Unsafe member access .update on an `any` value       @typescript-eslint/no-unsafe-member-access
+   55:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+   55:30  error  Unsafe call of an `any` typed value                  @typescript-eslint/no-unsafe-call
+   55:38  error  Unsafe member access .orphanCount on an `any` value  @typescript-eslint/no-unsafe-member-access
+   60:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+   61:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+   61:18  error  Unsafe construction of an `any` typed value          @typescript-eslint/no-unsafe-call
+   64:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+   64:52  error  Unsafe call of an `any` typed value                  @typescript-eslint/no-unsafe-call
+   64:60  error  Unsafe member access .update on an `any` value       @typescript-eslint/no-unsafe-member-access
+   66:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+   66:30  error  Unsafe call of an `any` typed value                  @typescript-eslint/no-unsafe-call
+   66:38  error  Unsafe member access .orphanCount on an `any` value  @typescript-eslint/no-unsafe-member-access
+   68:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+   68:78  error  Unsafe call of an `any` typed value                  @typescript-eslint/no-unsafe-call
+   68:86  error  Unsafe member access .orphans on an `any` value      @typescript-eslint/no-unsafe-member-access
+   73:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+   74:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+   74:18  error  Unsafe construction of an `any` typed value          @typescript-eslint/no-unsafe-call
+   75:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+   75:51  error  Unsafe call of an `any` typed value                  @typescript-eslint/no-unsafe-call
+   75:59  error  Unsafe member access .update on an `any` value       @typescript-eslint/no-unsafe-member-access
+   77:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+   77:34  error  Unsafe call of an `any` typed value                  @typescript-eslint/no-unsafe-call
+   77:42  error  Unsafe member access .orphanCount on an `any` value  @typescript-eslint/no-unsafe-member-access
+   79:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+   79:52  error  Unsafe call of an `any` typed value                  @typescript-eslint/no-unsafe-call
+   79:60  error  Unsafe member access .update on an `any` value       @typescript-eslint/no-unsafe-member-access
+   81:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+   81:35  error  Unsafe call of an `any` typed value                  @typescript-eslint/no-unsafe-call
+   81:43  error  Unsafe member access .orphanCount on an `any` value  @typescript-eslint/no-unsafe-member-access
+   86:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+   87:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+   87:18  error  Unsafe construction of an `any` typed value          @typescript-eslint/no-unsafe-call
+   93:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+   93:52  error  Unsafe call of an `any` typed value                  @typescript-eslint/no-unsafe-call
+   93:60  error  Unsafe member access .update on an `any` value       @typescript-eslint/no-unsafe-member-access
+   95:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+   95:30  error  Unsafe call of an `any` typed value                  @typescript-eslint/no-unsafe-call
+   95:38  error  Unsafe member access .orphanCount on an `any` value  @typescript-eslint/no-unsafe-member-access
+   98:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+   98:17  error  Unsafe construction of an `any` typed value          @typescript-eslint/no-unsafe-call
+   99:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+   99:58  error  Unsafe call of an `any` typed value                  @typescript-eslint/no-unsafe-call
+   99:65  error  Unsafe member access .update on an `any` value       @typescript-eslint/no-unsafe-member-access
+  104:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+  104:30  error  Unsafe call of an `any` typed value                  @typescript-eslint/no-unsafe-call
+  104:37  error  Unsafe member access .orphanCount on an `any` value  @typescript-eslint/no-unsafe-member-access
+  109:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+  110:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+  110:18  error  Unsafe construction of an `any` typed value          @typescript-eslint/no-unsafe-call
+  112:3   error  Unsafe call of an `any` typed value                  @typescript-eslint/no-unsafe-call
+  112:11  error  Unsafe member access .update on an `any` value       @typescript-eslint/no-unsafe-member-access
+  114:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+  114:30  error  Unsafe call of an `any` typed value                  @typescript-eslint/no-unsafe-call
+  114:38  error  Unsafe member access .orphanCount on an `any` value  @typescript-eslint/no-unsafe-member-access
+  116:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+  116:78  error  Unsafe call of an `any` typed value                  @typescript-eslint/no-unsafe-call
+  116:86  error  Unsafe member access .orphans on an `any` value      @typescript-eslint/no-unsafe-member-access
+  122:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+  123:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+  123:18  error  Unsafe construction of an `any` typed value          @typescript-eslint/no-unsafe-call
+  124:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+  124:51  error  Unsafe call of an `any` typed value                  @typescript-eslint/no-unsafe-call
+  124:59  error  Unsafe member access .update on an `any` value       @typescript-eslint/no-unsafe-member-access
+  126:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+  126:34  error  Unsafe call of an `any` typed value                  @typescript-eslint/no-unsafe-call
+  126:42  error  Unsafe member access .orphanCount on an `any` value  @typescript-eslint/no-unsafe-member-access
+  129:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+  129:52  error  Unsafe call of an `any` typed value                  @typescript-eslint/no-unsafe-call
+  129:60  error  Unsafe member access .update on an `any` value       @typescript-eslint/no-unsafe-member-access
+  131:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+  131:35  error  Unsafe call of an `any` typed value                  @typescript-eslint/no-unsafe-call
+  131:43  error  Unsafe member access .orphanCount on an `any` value  @typescript-eslint/no-unsafe-member-access
+  133:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+  133:78  error  Unsafe call of an `any` typed value                  @typescript-eslint/no-unsafe-call
+  133:86  error  Unsafe member access .orphans on an `any` value      @typescript-eslint/no-unsafe-member-access
+  136:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+  136:51  error  Unsafe call of an `any` typed value                  @typescript-eslint/no-unsafe-call
+  136:59  error  Unsafe member access .update on an `any` value       @typescript-eslint/no-unsafe-member-access
+  138:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+  138:34  error  Unsafe call of an `any` typed value                  @typescript-eslint/no-unsafe-call
+  138:42  error  Unsafe member access .orphanCount on an `any` value  @typescript-eslint/no-unsafe-member-access
+  144:2   error  Unsafe call of an `any` typed value                  @typescript-eslint/no-unsafe-call
+  151:8   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+  154:2   error  Unsafe call of an `any` typed value                  @typescript-eslint/no-unsafe-call
+
+✖ 125 problems (123 errors, 2 warnings)
+
+exit code: 1
+
+=== git status --porcelain (before commit) ===
+2026-12-21T23:17:29Z
+ M eslint.config.mts
+ M package.json
+ M tsconfig.json
+?? test/
+?? tests-run.log
