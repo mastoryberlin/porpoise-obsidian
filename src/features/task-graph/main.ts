@@ -16,6 +16,8 @@ import { remapGraphReferences } from './groups';
 import { FilterCondition } from './taskFilters';
 import { GithubIssueRef, GithubIssueStatusService, isDoneNote, isExcludedNote, parseGithubIssueLink, githubIssueKey, TASK_STATUS_KEYS } from './githubIssues';
 import { doneNotePath, moveTaskSection } from './taskMove';
+import { taskIdForTitle } from './taskIdentity';
+import { ReanchorTracker, applyReanchor } from './taskReanchor';
 
 export interface TextNodeData { id: string; text: string; x: number; y: number; }
 
@@ -136,11 +138,7 @@ function parseH1Tasks(content: string, file: TFile): TaskCacheItem[] {
             const issue = parseGithubIssueLink(headerText);
 
             // Create stable ID
-            const cleanHeaderText = headerText.replace(/!$/, '').trim();
-            const textHash = cleanHeaderText
-                .substring(0, 50)
-                .replace(/[^a-zA-Z0-9\u4e00-\u9fa5]/g, '');
-            const stableId = `${file.path}::#${textHash}`;
+            const stableId = taskIdForTitle(file.path, headerText);
 
             const task: TaskCacheItem = {
                 id: stableId,
@@ -186,6 +184,7 @@ export default class TaskGraphPlugin extends Plugin {
     taskCache: Map<string, TaskCacheItem[]> = new Map();
     isCacheInitialized: boolean = false;
     private settingsWriter = new SaveQueue(() => this.saveData(this.settings));
+    private reanchorTracker = new ReanchorTracker();
     private taskSnapshots = new Map<string, TaskSnapshotEntry>();
     private snapshotSignature = 'h1-issue-links';
     issueStatusService?: GithubIssueStatusService;
@@ -454,6 +453,11 @@ export default class TaskGraphPlugin extends Plugin {
             return;
         }
         if (taskListsEqual(previous, tasks)) return;
+        const { remap } = this.reanchorTracker.update(path, previous, tasks);
+        if (Object.keys(remap).length > 0) {
+            applyReanchor({ boards: this.settings.boards, doneOrigins: this.settings.doneOrigins }, remap);
+            void this.saveSettings();
+        }
         if (tasks.length) this.taskCache.set(path, tasks);
         else this.taskCache.delete(path);
         if (triggerRefresh && this.isCacheInitialized) this.trackTaskPath(path, tasks.length > 0);
@@ -543,11 +547,7 @@ export default class TaskGraphPlugin extends Plugin {
         await this.appendTaskToFile(filePath, header);
         
         // Generate the task ID that will be created by parseH1Tasks
-        const cleanHeaderText = text.replace(/!$/, '').trim();
-        const textHash = cleanHeaderText
-            .substring(0, 50)
-            .replace(/[^a-zA-Z0-9\u4e00-\u9fa5]/g, '');
-        const taskId = `${filePath}::#${textHash}`;
+        const taskId = taskIdForTitle(filePath, text);
         
         return taskId;
     }
@@ -610,11 +610,7 @@ export default class TaskGraphPlugin extends Plugin {
 
     /** Task id under the assumption the task's section lives in the given note. */
     private taskIdInNote(notePath: string, title: string): string {
-        const cleanTitle = title.replace(/!$/, '').trim();
-        const textHash = cleanTitle
-            .substring(0, 50)
-            .replace(/[^a-zA-Z0-9\u4e00-\u9fa5]/g, '');
-        return `${notePath}::#${textHash}`;
+        return taskIdForTitle(notePath, title);
     }
 
     /**
