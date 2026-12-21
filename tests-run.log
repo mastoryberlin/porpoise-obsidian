@@ -431,3 +431,157 @@ exit code: 1
  M tsconfig.json
 ?? test/
 ?? tests-run.log
+
+SECTION ISSUE_REANCHOR_CONNECTORS_GREEN
+Date: 2026-12-21T23:41:30Z
+# base: 0659d7d9b270d676fe3463e54a6db9038bced5a6
+# red: 7531c6b5d5fbf40177c4795d903c36295b55e19b
+# red-evidence: 7531c6b5d5fbf40177c4795d903c36295b55e19b
+# impl: 2a5b3d4dd69180c50b3c44cf630739dab2b57ace
+node --version: v24.17.0
+id -u: 1000
+
+coverage:
+#    taskIdentity.ts | 100.00 |   100.00 |   100.00 |
+#    taskReanchor.ts | 100.00 |    97.44 |   100.00 |
+# all files          |  47.16 |    89.29 |   44.68 |
+main.ts has no coverage row: it imports obsidian and never runs under node - expected. The three production files are the diff; the two pure modules (taskIdentity.ts, taskReanchor.ts) are covered by the unit tests; main.ts's wiring is pinned by the A11 source greps, not node-runnable.
+
+BEFORE (npm test at RED 7531c6b, 2026-12-21T23:40:03Z):
+# tests 11
+# pass 0
+# fail 11
+
+AFTER (npm test at impl 2a5b3d4, 2026-12-21T23:40:57Z):
+# tests 11
+# pass 11
+# fail 0
+
+Flip table (before -> after):
+A6  not ok -> ok
+A1  not ok -> ok
+A2  not ok -> ok
+A3  not ok -> ok
+A4  not ok -> ok
+A5  not ok -> ok
+A7  not ok -> ok
+A8  not ok -> ok
+A9  not ok -> ok
+A10 not ok -> ok
+A11 not ok -> ok
+
+Raw AFTER TAP transcript:
+2026-12-21T23:40:57Z
+
+> porpoise@0.1.16 test
+> node --test --test-reporter=tap test/*.test.ts
+
+TAP version 13
+# Subtest: A6 id rule + normalization
+ok 1 - A6 id rule + normalization
+  ---
+  duration_ms: 12.617483
+  type: 'test'
+  ...
+# Subtest: A1 title gains the issue link
+ok 2 - A1 title gains the issue link
+  ---
+  duration_ms: 17.155594
+  type: 'test'
+  ...
+# Subtest: A2 link updated
+ok 3 - A2 link updated
+  ---
+  duration_ms: 0.211253
+  type: 'test'
+  ...
+# Subtest: A3 bang removed, same title
+ok 4 - A3 bang removed, same title
+  ---
+  duration_ms: 0.155787
+  type: 'test'
+  ...
+# Subtest: A4 real rename
+ok 5 - A4 real rename
+  ---
+  duration_ms: 0.174003
+  type: 'test'
+  ...
+# Subtest: A5 cross-file move, later update
+ok 6 - A5 cross-file move, later update
+  ---
+  duration_ms: 0.188007
+  type: 'test'
+  ...
+# Subtest: A7 ambiguity
+ok 7 - A7 ambiguity
+  ---
+  duration_ms: 0.196112
+  type: 'test'
+  ...
+# Subtest: A8 bound
+ok 8 - A8 bound
+  ---
+  duration_ms: 1.170671
+  type: 'test'
+  ...
+# Subtest: A9 no-op + undefined previous
+ok 9 - A9 no-op + undefined previous
+  ---
+  duration_ms: 0.395904
+  type: 'test'
+  ...
+# Subtest: A10 applyReanchor
+ok 10 - A10 applyReanchor
+  ---
+  duration_ms: 0.773126
+  type: 'test'
+  ...
+# Subtest: A11 wiring greps on main.ts
+ok 11 - A11 wiring greps on main.ts
+  ---
+  duration_ms: 0.637045
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 105.359325
+2026-12-21T23:40:57Z
+
+build: npm run build -> exit=0, error TS count: 0 (tail: "Copied task-graph styles.css to plugin root")
+lint: npm run lint -> exit=0, summary: "✖ 2 problems (0 errors, 2 warnings)" - the two warnings are the pre-existing obsidianmd/settings-tab/prefer-setting-definitions baseline warnings (settings.ts:7 and src/settings.ts:12); the GREEN adds no warning; ' error ' count: 0
+
+git diff --name-only 7531c6b 2a5b3d4:
+src/features/task-graph/main.ts
+src/features/task-graph/taskIdentity.ts
+src/features/task-graph/taskReanchor.ts
+
+git diff --numstat 7531c6b 2a5b3d4:
+11	15	src/features/task-graph/main.ts
+17	0	src/features/task-graph/taskIdentity.ts
+94	0	src/features/task-graph/taskReanchor.ts
+
+BLOB IDENTITY (git rev-parse <I>:<path> == git hash-object <path>):
+src/features/task-graph/main.ts: 8a10db3347a6b9d7a52faa93b2e64fd4fc3579af == 8a10db3347a6b9d7a52faa93b2e64fd4fc3579af
+src/features/task-graph/taskIdentity.ts: e314d2a18d02b27ade24fd40ddf66bfe4ae706ca == e314d2a18d02b27ade24fd40ddf66bfe4ae706ca
+src/features/task-graph/taskReanchor.ts: 4326f779db9cc65a360d8487b05b645d6159a3e1 == 4326f779db9cc65a360d8487b05b645d6159a3e1
+
+Literal command lines:
+cd /home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors && git --no-optional-locks rev-parse HEAD && git --no-optional-locks status --porcelain && git --no-optional-locks log --oneline -3 && node --version && id -u
+{ date -u +%Y-%m-%dT%H:%M:%SZ; npm test 2>&1 | tee $W/before.tap | grep -E '^# (tests|pass|fail) '; }
+npm test 2>&1 | tee $W/after.tap | grep -E '^# (tests|pass|fail) '
+npm run build > $W/build.txt 2>&1; echo "exit=$?"; grep -c 'error TS' $W/build.txt
+npm run lint > $W/lint.txt 2>&1; echo "exit=$?"; grep -c ' error ' $W/lint.txt
+node --test --experimental-test-coverage --test-reporter=tap test/*.test.ts 2>&1 | tee $W/cov.tap | grep -E 'taskIdentity.ts|taskReanchor.ts|# all files'
+git --no-optional-locks diff --name-only 7531c6b; git --no-optional-locks diff --numstat 7531c6b
+git add src/features/task-graph/main.ts src/features/task-graph/taskIdentity.ts src/features/task-graph/taskReanchor.ts && git commit -m "feat: re-anchor graph connectors when a task title gains/updates its issue link or moves between notes (taskIdentity + ReanchorTracker; GREEN for A1-A11)"
+CONTROL_OK
+(head-before-append: 29443 bytes, 433 lines)
+SECTION ISSUE_REANCHOR_CONNECTORS_GREEN END
+# end: 2026-12-21T23:42:30Z
