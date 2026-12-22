@@ -1,0 +1,58 @@
+{
+  "collapse-filter": true,
+  "search": "path:labels -path:prompts",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": true,
+  "showOrphans": true,
+  "collapse-color-groups": true,
+  "colorGroups": [
+    {
+      "query": "path:app/next  ",
+      "color": {
+        "a": 1,
+        "rgb": 16756306
+      }
+    },
+    {
+      "query": "path:common/main  ",
+      "color": {
+        "a": 1,
+        "rgb": 14509863
+      }
+    },
+    {
+      "query": "path:porpoise/main",
+      "color": {
+        "a": 1,
+        "rgb": 8645182
+      }
+    },
+    {
+      "query": "path:porpoise-obsidian/main  ",
+      "color": {
+        "a": 1,
+        "rgb": 5431378
+      }
+    },
+    {
+      "query": "path:shared/main  ",
+      "color": {
+        "a": 1,
+        "rgb": 8468465
+      }
+    }
+  ],
+  "collapse-display": true,
+  "showArrow": true,
+  "textFadeMultiplier": -0.9,
+  "nodeSizeMultiplier": 0.694775308641975,
+  "lineSizeMultiplier": 1.99563456790123,
+  "collapse-forces": false,
+  "centerStrength": 0.184592592592593,
+  "repelStrength": 9.88641975308642,
+  "linkStrength": 0.955753086419753,
+  "linkDistance": 30,
+  "scale": 0.0078125,
+  "close": true
+}

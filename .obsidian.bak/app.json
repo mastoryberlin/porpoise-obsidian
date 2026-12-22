@@ -1,0 +1,16 @@
+{
+  "showInlineTitle": false,
+  "promptDelete": false,
+  "useTab": false,
+  "tabSize": 2,
+  "readableLineLength": false,
+  "alwaysUpdateLinks": true,
+  "useMarkdownLinks": true,
+  "attachmentFolderPath": "./",
+  "newFileLocation": "current",
+  "newFileFolderPath": "drafts",
+  "showLineNumber": true,
+  "settingsPopoutWindow": false,
+  "rightToLeft": false,
+  "spellcheck": false
+}
