@@ -585,3 +585,57 @@ CONTROL_OK
 (head-before-append: 29443 bytes, 433 lines)
 SECTION ISSUE_REANCHOR_CONNECTORS_GREEN END
 # end: 2026-12-21T23:42:30Z
+
+SECTION ISSUE_REANCHOR_CONNECTORS_MERGE
+# start: 2026-12-22T00:26Z (all times local CET unless Z-suffixed)
+# Fix-forward evidence for landing the merged-tree section into main, per lead RULING.
+# Scratch: /home/felixs/Mastory/porpoise-obsidian/merge-reanchor-scratch (detached, HEAD = a7cfad633bdc4735d36727bb96f8655aa3bf9d4b)
+# Trunk main before this commit E: a7cfad633bdc4735d36727bb96f8655aa3bf9d4b (M1, tree = lane tree eb9b19b393e3e6303af689e0560f9ad7bd82d7d2)
+# Evidence dir: /tmp/reanchor-merge.KoPC5E (gate-a.txt, gate-b.txt, gate-c.txt, merge.txt, paths-M1.txt, porcelain-1.txt, protected-before.sha256, scratch-add.txt)
+
+DEVIATION record (lead RULING, fix-forward, NO rewrite):
+- follow-up worker ctx_b543ff2aea2b committed 41f4808 (tests-run.log +32) onto the lane branch and landed main at M1 a7cfad6 (0 4);
+  this commit E is the fix-forward evidence on top of a7cfad6; 41f4808 stays on the lane branch (fix-forward, no rewrite)
+- M1 itself is correct (tree = the lane tree) - it stays; the deviation was only that the SECTION ISSUE_REANCHOR_CONNECTORS_MERGE
+  gate record went to the lane branch (41f4808) instead of this commit E in the scratch
+
+(6.1) MERGE M1 (from $W/merge.txt, $W/paths-M1.txt):
+- merge of lane b43c86d into trunk 0659d7d9b270d676fe3463e54a6db9038bced5a6, --no-ff, conflict-free, EXIT=0
+- Merge commit M1: a7cfad633bdc4735d36727bb96f8655aa3bf9d4b; merged tree eb9b19b393e3e6303af689e0560f9ad7bd82d7d2
+- 9 files changed, 937 insertions(+), 16 deletions(-): eslint.config.mts, package.json, src/features/task-graph/main.ts,
+  src/features/task-graph/taskIdentity.ts (new), src/features/task-graph/taskReanchor.ts (new),
+  test/task-identity.test.ts (new), test/task-reanchor.test.ts (new), tests-run.log (new), tsconfig.json
+- all 9 changed-path blobs identical to lane b43c86d; lane-side diff empty; rev-list lane...M1 = 0 4
+
+(6.2) GATE-A-ATTEMPT-1 (recorded per lead ruling; donor = trunk node_modules, STALE):
+- donor node_modules = TRUNK /home/felixs/Mastory/porpoise-obsidian/main/node_modules (STALE install: lacks @octokit/core
+  even though package.json/package-lock.json at 0659d7d declare @octokit/core ^7.0.8 - fact about Felix's checkout, recorded, NOT fixed)
+- result: 10/11 tests failed, every failure ERR_MODULE_NOT_FOUND "Cannot find package '@octokit/core' imported from
+  src/features/task-graph/githubIssues.ts"; 1/11 passed
+- worker stopped uncommitted, asked for ruling (msg_039bb0e454e0); lead ruling: option (a) - switch donor to the LANE checkout's
+  node_modules, trunk node_modules NOT touched and NOT a donor anymore, NO install
+
+(6.3) DONOR (after ruling) = LANE /home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/node_modules:
+- symlink: merge-reanchor-scratch/node_modules -> issue-reanchor-connectors/node_modules (lives in the scratch, NOT in the lane)
+- .package-lock.json sha256 BEFORE gates: a00ad3970fa1e659e6a65c376fb759e7aa39185dcc7d28975ff1a4161b7cb613
+- .package-lock.json sha256 AFTER gates:  a00ad3970fa1e659e6a65c376fb759e7aa39185dcc7d28975ff1a4161b7cb613  (unchanged)
+- typescript dir present: TS_DIR_OK (before and after); @octokit/core present: DONOR_INTACT (before and after)
+
+(6.4) GATES ON MERGED TREE (all run in the scratch, fresh evidence files in $W):
+(a) npm test -> exit 0, TAP: tests 11, pass 11, fail 0 (gate-a.txt, fresh run after donor switch)
+(b) npm run build -> exit 0, tsc -noEmit + esbuild production ok, "Copied task-graph styles.css to plugin root" (gate-b.txt)
+(c) npm run lint -> exit 0, 0 errors, 2 warnings (pre-existing obsidianmd/settings-tab warnings) (gate-c.txt)
+(d) styles.css byte-identical: sha256 d215b6d8b6c46fe758cc73122da002e52b32413332a50f5bb2d994f19bc4ccd3 == HEAD:styles.css blob;
+    scratch porcelain after gates: EMPTY (main.js gitignored, styles.css unchanged)
+
+(6.5) TRUNK PRE-LANDING STATE (from $W/porcelain-1.txt, $W/protected-before.sha256):
+- trunk HEAD: a7cfad633bdc4735d36727bb96f8655aa3bf9d4b; porcelain exactly ?? .obsidian.bak/ and ?? ROADMAP.md (Felix's, untouched)
+- protected re-hash of .obsidian.bak + ROADMAP.md: 16 sha256 entries recorded in protected-before.sha256, re-verified identical pre-landing
+- origin/main...main = 0 4 before commit E; NO push at any point
+
+CONTROL (against HEAD:tests-run.log before append):
+- head -587 tests-run.log == git show HEAD:tests-run.log (cmp exit 0) -> CONTROL_OK
+- HEAD:tests-run.log blob: cf30312b072762a6b432abe6bf670d88ba2ba51f (587 lines, = b43c86d's tests-run.log)
+
+(head-before-append: 34511 bytes, 587 lines)
+SECTION ISSUE_REANCHOR_CONNECTORS_MERGE END
