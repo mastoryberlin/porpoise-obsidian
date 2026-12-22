@@ -585,3 +585,35 @@ CONTROL_OK
 (head-before-append: 29443 bytes, 433 lines)
 SECTION ISSUE_REANCHOR_CONNECTORS_GREEN END
 # end: 2026-12-21T23:42:30Z
+
+SECTION MERGE_REANCHOR_CONNECTORS_MERGED_TREE BEGIN
+# start: 2026-12-22T00:24Z (all times local CET unless Z-suffixed)
+# Merge of issue-reanchor-connectors (b43c86d) into trunk main (0659d7d9b270d676fe3463e54a6db9038bced5a6),
+# executed in detached scratch worktree /home/felixs/Mastory/porpoise-obsidian/merge-reanchor-scratch.
+# Merge commit M1: a7cfad633bdc4735d36727bb96f8655aa3bf9d4b (--no-ff, conflict-free)
+# Merged tree: eb9b19b393e3e6303af689e0560f9ad7bd82d7d2; all 9 changed-path blobs identical to lane b43c86d; lane-side diff empty; rev-list lane...M1 = 0 4.
+# Evidence dir: /tmp/reanchor-merge.KoPC5E (gate-a.txt, gate-b.txt, gate-c.txt, merge.txt, paths-M1.txt, porcelain-1.txt, protected-before.sha256, scratch-add.txt)
+
+GATE-A-ATTEMPT-1 (recorded per lead ruling, section 6.4):
+- donor node_modules = TRUNK /home/felixs/Mastory/porpoise-obsidian/main/node_modules (STALE install: lacks @octokit/core
+  even though package.json/package-lock.json at 0659d7d declare @octokit/core ^7.0.8 - fact about Felix's checkout, recorded, NOT fixed)
+- result: 10/11 tests failed, every failure ERR_MODULE_NOT_FOUND "Cannot find package '@octokit/core' imported from
+  src/features/task-graph/githubIssues.ts"; 1/11 passed
+- worker stopped uncommitted, asked for ruling (msg_039bb0e454e0); lead ruling: option (a) - switch donor to the LANE checkout's
+  node_modules, trunk node_modules NOT touched and NOT a donor anymore, NO install
+
+DONOR (after ruling) = LANE /home/felixs/Mastory/porpoise-obsidian/issue-reanchor-connectors/node_modules
+- symlink: merge-reanchor-scratch/node_modules -> issue-reanchor-connectors/node_modules (lives in the scratch, NOT in the lane)
+- .package-lock.json sha256 BEFORE gates: a00ad3970fa1e659e6a65c376fb759e7aa39185dcc7d28975ff1a4161b7cb613
+- .package-lock.json sha256 AFTER gates:  a00ad3970fa1e659e6a65c376fb759e7aa39185dcc7d28975ff1a4161b7cb613  (unchanged)
+- typescript dir present: TS_DIR_OK (before and after); @octokit/core present: DONOR_INTACT (before and after)
+
+GATES ON MERGED TREE (all run in the scratch, fresh evidence files):
+(a) npm test -> exit 0, TAP: tests 11, pass 11, fail 0 (gate-a.txt, fresh run after donor switch)
+(b) npm run build -> exit 0, tsc -noEmit + esbuild production ok, "Copied task-graph styles.css to plugin root" (gate-b.txt)
+(c) npm run lint -> exit 0, 0 errors, 2 warnings (pre-existing obsidianmd/settings-tab warnings) (gate-c.txt)
+(d) styles.css byte-identical: sha256 d215b6d8b6c46fe758cc73122da002e52b32413332a50f5bb2d994f19bc4ccd3 == HEAD:styles.css blob;
+    scratch porcelain after gates: EMPTY (main.js gitignored, styles.css unchanged)
+
+Trunk before landing: 0659d7d9b270d676fe3463e54a6db9038bced5a6, porcelain exactly ?? .obsidian.bak/ and ?? ROADMAP.md (Felix's, untouched).
+SECTION MERGE_REANCHOR_CONNECTORS_MERGED_TREE END
