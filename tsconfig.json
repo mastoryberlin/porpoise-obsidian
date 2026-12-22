@@ -11,10 +11,12 @@
 		"moduleResolution": "bundler",
 		"isolatedModules": true,
 		"skipLibCheck": true,
+		"allowImportingTsExtensions": true,
+		"noEmit": true,
 		"forceConsistentCasingInFileNames": true,
 		"allowSyntheticDefaultImports": true,
 		"jsx": "react-jsx",
 		"lib": ["ES2021", "DOM"]
 	},
-	"include": ["src/**/*.ts", "src/**/*.tsx"]
+	"include": ["src/**/*.ts", "src/**/*.tsx", "test/**/*.ts"]
 }
