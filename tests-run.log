@@ -639,3 +639,401 @@ CONTROL (against HEAD:tests-run.log before append):
 
 (head-before-append: 34511 bytes, 587 lines)
 SECTION ISSUE_REANCHOR_CONNECTORS_MERGE END
+SECTION ISSUE_15_RED
+Date: 2026-12-27T12:59:36Z
+HEAD (commit A): 36f81ad
+node v24.17.0
+Scratch export of commit A: /tmp/issue15-red3.M5Oa (git archive HEAD | tar -x, node_modules symlinked from the lane worktree)
+Command: node --test --test-reporter=tap test/*.test.ts
+Start: 2026-12-27T12:59:32Z
+
+TAP version 13
+# Subtest: CONTRACT: cacheWatch module is available
+not ok 1 - CONTRACT: cacheWatch module is available
+  ---
+  duration_ms: 1.331964
+  type: 'test'
+  location: '/tmp/issue15-red3.M5Oa/test/cache-watch.test.ts:26:1'
+  failureType: 'testCodeFailure'
+  error: 'cacheWatch is available'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/issue15-red3.M5Oa/test/cache-watch.test.ts:28:2)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# Subtest: CONTRACT: external change to data.json is reported and triggers the redraw callback
+not ok 2 - CONTRACT: external change to data.json is reported and triggers the redraw callback
+  ---
+  duration_ms: 0.427853
+  type: 'test'
+  location: '/tmp/issue15-red3.M5Oa/test/cache-watch.test.ts:32:1'
+  failureType: 'testCodeFailure'
+  error: 'cacheWatch is available'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/issue15-red3.M5Oa/test/cache-watch.test.ts:34:2)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CONTRACT: external change to task-cache.json is reported and triggers the redraw callback
+not ok 3 - CONTRACT: external change to task-cache.json is reported and triggers the redraw callback
+  ---
+  duration_ms: 0.346855
+  type: 'test'
+  location: '/tmp/issue15-red3.M5Oa/test/cache-watch.test.ts:46:1'
+  failureType: 'testCodeFailure'
+  error: 'cacheWatch is available'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/issue15-red3.M5Oa/test/cache-watch.test.ts:48:2)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CONTRACT: own writes are not reported as external changes
+not ok 4 - CONTRACT: own writes are not reported as external changes
+  ---
+  duration_ms: 0.332111
+  type: 'test'
+  location: '/tmp/issue15-red3.M5Oa/test/cache-watch.test.ts:60:1'
+  failureType: 'testCodeFailure'
+  error: 'cacheWatch is available'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/issue15-red3.M5Oa/test/cache-watch.test.ts:62:2)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CONTRACT: an in-flight own write is skipped by tick
+not ok 5 - CONTRACT: an in-flight own write is skipped by tick
+  ---
+  duration_ms: 0.32973
+  type: 'test'
+  location: '/tmp/issue15-red3.M5Oa/test/cache-watch.test.ts:77:1'
+  failureType: 'testCodeFailure'
+  error: 'cacheWatch is available'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/issue15-red3.M5Oa/test/cache-watch.test.ts:79:2)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CONTRACT: an own write followed by an external modification is reported as external
+not ok 6 - CONTRACT: an own write followed by an external modification is reported as external
+  ---
+  duration_ms: 0.308394
+  type: 'test'
+  location: '/tmp/issue15-red3.M5Oa/test/cache-watch.test.ts:97:1'
+  failureType: 'testCodeFailure'
+  error: 'cacheWatch is available'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/issue15-red3.M5Oa/test/cache-watch.test.ts:99:2)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CONTRACT: tick with no changes reports nothing
+not ok 7 - CONTRACT: tick with no changes reports nothing
+  ---
+  duration_ms: 0.307217
+  type: 'test'
+  location: '/tmp/issue15-red3.M5Oa/test/cache-watch.test.ts:116:1'
+  failureType: 'testCodeFailure'
+  error: 'cacheWatch is available'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/issue15-red3.M5Oa/test/cache-watch.test.ts:118:2)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CONTRACT: a cache file appearing after startup counts as an external change
+not ok 8 - CONTRACT: a cache file appearing after startup counts as an external change
+  ---
+  duration_ms: 1.009319
+  type: 'test'
+  location: '/tmp/issue15-red3.M5Oa/test/cache-watch.test.ts:130:1'
+  failureType: 'testCodeFailure'
+  error: 'cacheWatch is available'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/issue15-red3.M5Oa/test/cache-watch.test.ts:132:2)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: A6 id rule + normalization
+ok 9 - A6 id rule + normalization
+  ---
+  duration_ms: 18.266989
+  type: 'test'
+  ...
+# Subtest: A1 title gains the issue link
+ok 10 - A1 title gains the issue link
+  ---
+  duration_ms: 22.31765
+  type: 'test'
+  ...
+# Subtest: A2 link updated
+ok 11 - A2 link updated
+  ---
+  duration_ms: 0.326508
+  type: 'test'
+  ...
+# Subtest: A3 bang removed, same title
+ok 12 - A3 bang removed, same title
+  ---
+  duration_ms: 0.257757
+  type: 'test'
+  ...
+# Subtest: A4 real rename
+ok 13 - A4 real rename
+  ---
+  duration_ms: 0.33215
+  type: 'test'
+  ...
+# Subtest: A5 cross-file move, later update
+ok 14 - A5 cross-file move, later update
+  ---
+  duration_ms: 0.354491
+  type: 'test'
+  ...
+# Subtest: A7 ambiguity
+ok 15 - A7 ambiguity
+  ---
+  duration_ms: 0.360711
+  type: 'test'
+  ...
+# Subtest: A8 bound
+ok 16 - A8 bound
+  ---
+  duration_ms: 2.267964
+  type: 'test'
+  ...
+# Subtest: A9 no-op + undefined previous
+ok 17 - A9 no-op + undefined previous
+  ---
+  duration_ms: 0.627062
+  type: 'test'
+  ...
+# Subtest: A10 applyReanchor
+ok 18 - A10 applyReanchor
+  ---
+  duration_ms: 1.145503
+  type: 'test'
+  ...
+# Subtest: A11 wiring greps on main.ts
+ok 19 - A11 wiring greps on main.ts
+  ---
+  duration_ms: 0.985392
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 11
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 143.852085
+
+End: 2026-12-27T12:59:32Z
+Summary: tests 19, pass 11, fail 8 (all 8 failures are the new CONTRACT pins in test/cache-watch.test.ts, each failing with assertion 'cacheWatch is available' because src/features/task-graph/cacheWatch.ts does not exist on commit A; the 11 pre-existing tests in task-identity.test.ts and task-reanchor.test.ts pass).
+END SECTION ISSUE_15_RED
+SECTION ISSUE_15_GREEN
+Date: 2026-12-27T13:00:04Z
+HEAD at GREEN run: 36f81ad (commit A; implementation staged as commit B)
+node v24.17.0
+
+=== GREEN transcript (worktree, npm test = node --test --test-reporter=tap test/*.test.ts) ===
+Start: 2026-12-27T12:59:58Z
+
+> porpoise@0.1.16 test
+> node --test --test-reporter=tap test/*.test.ts
+
+TAP version 13
+# Subtest: CONTRACT: cacheWatch module is available
+ok 1 - CONTRACT: cacheWatch module is available
+  ---
+  duration_ms: 3.743397
+  type: 'test'
+  ...
+# Subtest: CONTRACT: external change to data.json is reported and triggers the redraw callback
+ok 2 - CONTRACT: external change to data.json is reported and triggers the redraw callback
+  ---
+  duration_ms: 1.152943
+  type: 'test'
+  ...
+# Subtest: CONTRACT: external change to task-cache.json is reported and triggers the redraw callback
+ok 3 - CONTRACT: external change to task-cache.json is reported and triggers the redraw callback
+  ---
+  duration_ms: 0.333561
+  type: 'test'
+  ...
+# Subtest: CONTRACT: own writes are not reported as external changes
+ok 4 - CONTRACT: own writes are not reported as external changes
+  ---
+  duration_ms: 0.369982
+  type: 'test'
+  ...
+# Subtest: CONTRACT: an in-flight own write is skipped by tick
+ok 5 - CONTRACT: an in-flight own write is skipped by tick
+  ---
+  duration_ms: 0.333513
+  type: 'test'
+  ...
+# Subtest: CONTRACT: an own write followed by an external modification is reported as external
+ok 6 - CONTRACT: an own write followed by an external modification is reported as external
+  ---
+  duration_ms: 1.211783
+  type: 'test'
+  ...
+# Subtest: CONTRACT: tick with no changes reports nothing
+ok 7 - CONTRACT: tick with no changes reports nothing
+  ---
+  duration_ms: 0.235643
+  type: 'test'
+  ...
+# Subtest: CONTRACT: a cache file appearing after startup counts as an external change
+ok 8 - CONTRACT: a cache file appearing after startup counts as an external change
+  ---
+  duration_ms: 0.208811
+  type: 'test'
+  ...
+# Subtest: A6 id rule + normalization
+ok 9 - A6 id rule + normalization
+  ---
+  duration_ms: 16.015704
+  type: 'test'
+  ...
+# Subtest: A1 title gains the issue link
+ok 10 - A1 title gains the issue link
+  ---
+  duration_ms: 14.323217
+  type: 'test'
+  ...
+# Subtest: A2 link updated
+ok 11 - A2 link updated
+  ---
+  duration_ms: 0.250337
+  type: 'test'
+  ...
+# Subtest: A3 bang removed, same title
+ok 12 - A3 bang removed, same title
+  ---
+  duration_ms: 0.167347
+  type: 'test'
+  ...
+# Subtest: A4 real rename
+ok 13 - A4 real rename
+  ---
+  duration_ms: 0.190415
+  type: 'test'
+  ...
+# Subtest: A5 cross-file move, later update
+ok 14 - A5 cross-file move, later update
+  ---
+  duration_ms: 0.209774
+  type: 'test'
+  ...
+# Subtest: A7 ambiguity
+ok 15 - A7 ambiguity
+  ---
+  duration_ms: 0.208282
+  type: 'test'
+  ...
+# Subtest: A8 bound
+ok 16 - A8 bound
+  ---
+  duration_ms: 1.174133
+  type: 'test'
+  ...
+# Subtest: A9 no-op + undefined previous
+ok 17 - A9 no-op + undefined previous
+  ---
+  duration_ms: 0.386378
+  type: 'test'
+  ...
+# Subtest: A10 applyReanchor
+ok 18 - A10 applyReanchor
+  ---
+  duration_ms: 0.846628
+  type: 'test'
+  ...
+# Subtest: A11 wiring greps on main.ts
+ok 19 - A11 wiring greps on main.ts
+  ---
+  duration_ms: 0.676262
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 106.508706
+exit=0
+End: 2026-12-27T12:59:58Z
+
+=== Per-pin table (test/cache-watch.test.ts) ===
+| Pin | Red at commit A (36f81ad) | Green on implementation |
+|---|---|---|
+| CONTRACT: cacheWatch module is available | FAIL ('cacheWatch is available') | PASS |
+| CONTRACT: external change to data.json is reported and triggers the redraw callback | FAIL ('cacheWatch is available') | PASS |
+| CONTRACT: external change to task-cache.json is reported and triggers the redraw callback | FAIL ('cacheWatch is available') | PASS |
+| CONTRACT: own writes are not reported as external changes | FAIL ('cacheWatch is available') | PASS |
+| CONTRACT: an in-flight own write is skipped by tick | FAIL ('cacheWatch is available') | PASS |
+| CONTRACT: an own write followed by an external modification is reported as external | FAIL ('cacheWatch is available') | PASS |
+| CONTRACT: tick with no changes reports nothing | FAIL ('cacheWatch is available') | PASS |
+| CONTRACT: a cache file appearing after startup counts as an external change | FAIL ('cacheWatch is available') | PASS |
+Red-at-A pins: 8 (all CONTRACT). Already-green pins at A: 0. REGRESSION pins: 0.
+
+=== Per-file results ===
+- test/cache-watch.test.ts: 8 tests, 8 pass, 0 fail
+- test/task-identity.test.ts: 1 test, 1 pass, 0 fail
+- test/task-reanchor.test.ts: 10 tests, 10 pass, 0 fail
+Totals verbatim from the raw lines: '# tests 19', '# pass 19', '# fail 0'.
+
+=== FAIL inventory ===
+Full-suite failures: none (fail 0), so nothing to attribute to pre-existing causes.
+
+=== Typecheck/lint SET comparison vs base db33ccf ===
+- npm run build (tsc -noEmit -skipLibCheck + esbuild production): exit 0 on the lane tree.
+- npm run lint on the lane tree: exit 0, '2 problems (0 errors, 2 warnings)' - both obsidianmd/settings-tab/prefer-setting-definitions on src/features/task-graph/settings.ts:7 and src/settings.ts:12.
+- npm run lint on scratch export of base db33ccf (/tmp/issue15-base.hdCp): exit 0, '2 problems (0 errors, 2 warnings)' - the identical two warnings.
+- SET comparison: no new diagnostic introduced; the diagnostic set is unchanged from the base.
+END SECTION ISSUE_15_GREEN

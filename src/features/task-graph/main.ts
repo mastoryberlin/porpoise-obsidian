@@ -9,6 +9,7 @@ import { TaskGraphView, VIEW_TYPE_TASK_GRAPH } from './TaskGraphView';
 import { TaskGraphSettingTab } from './settings';
 import { archiveBoard, restoreBoard, deleteArchivedBoard } from './boardArchive';
 import { SaveQueue } from './saveQueue';
+import { ExternalCacheWatcher } from './cacheWatch';
 import { taskListsEqual } from './taskCacheEquality';
 import { readTaskSnapshot, writeTaskSnapshot, snapshotMatches, TaskSnapshotEntry } from './taskSnapshot';
 import type { GraphGroup } from './groups';
@@ -183,7 +184,15 @@ export default class TaskGraphPlugin extends Plugin {
 
     taskCache: Map<string, TaskCacheItem[]> = new Map();
     isCacheInitialized: boolean = false;
-    private settingsWriter = new SaveQueue(() => this.saveData(this.settings));
+    private settingsWriter = new SaveQueue(() => this.writeSettings());
+    /** Watches data.json and task-cache.json for changes written by external tools. */
+    private cacheWatcher = new ExternalCacheWatcher(async (path) => {
+        try {
+            return await this.app.vault.adapter.read(path);
+        } catch {
+            return null;
+        }
+    });
     private reanchorTracker = new ReanchorTracker();
     private taskSnapshots = new Map<string, TaskSnapshotEntry>();
     private snapshotSignature = 'h1-issue-links';
@@ -195,11 +204,54 @@ export default class TaskGraphPlugin extends Plugin {
     private cacheRun = 0;
     private fileUpdates = new Map<string, number>();
     private snapshotWriter = new SaveQueue(async () => {
-        await this.app.vault.adapter.write(this.snapshotPath(), writeTaskSnapshot(this.taskSnapshots, this.snapshotSignature));
+        this.cacheWatcher.beginOwnWrite(this.snapshotPath());
+        try {
+            await this.app.vault.adapter.write(this.snapshotPath(), writeTaskSnapshot(this.taskSnapshots, this.snapshotSignature));
+        } finally {
+            await this.cacheWatcher.recordOwnWrite(this.snapshotPath());
+        }
     });
 
     private snapshotPath(): string {
         return `${this.manifest.dir || `${this.app.vault.configDir}/plugins/${this.manifest.id}`}/task-cache.json`;
+    }
+
+    private dataPath(): string {
+        return `${this.manifest.dir || `${this.app.vault.configDir}/plugins/${this.manifest.id}`}/data.json`;
+    }
+
+    /** Persists the settings while telling the cache watcher the write is our own. */
+    private async writeSettings(): Promise<void> {
+        this.cacheWatcher.beginOwnWrite(this.dataPath());
+        try {
+            await this.saveData(this.settings);
+        } finally {
+            await this.cacheWatcher.recordOwnWrite(this.dataPath());
+        }
+    }
+
+    /** External tools rewrote data.json: reload settings and fully redraw the graph. */
+    private async onExternalDataChange(): Promise<void> {
+        await this.loadSettings();
+        this.debouncedRefresh();
+        this.viewRefresh?.();
+    }
+
+    /** External tools rewrote task-cache.json: adopt it and rebuild the task index. */
+    private async onExternalSnapshotChange(): Promise<void> {
+        await this.reloadSnapshotFromDisk();
+        await this.initializeCache(true);
+    }
+
+    /** Replaces the in-memory snapshots with the externally written cache file. */
+    private async reloadSnapshotFromDisk(): Promise<void> {
+        try {
+            const raw = await this.app.vault.adapter.read(this.snapshotPath());
+            this.taskSnapshots = readTaskSnapshot(raw, this.snapshotSignature);
+        } catch {
+            this.taskSnapshots = new Map();
+        }
+        this.snapshotLoaded = true;
     }
 
     private ribbonIconElement: HTMLElement | null = null;
@@ -225,6 +277,11 @@ export default class TaskGraphPlugin extends Plugin {
     async onload() {
         await this.loadSettings();
         await this.loadSnapshot();
+
+        // Watch both cache files for changes written by external tools (e.g. the AIDD pipeline).
+        await this.cacheWatcher.addWatch(this.dataPath(), 'data', () => { void this.onExternalDataChange(); });
+        await this.cacheWatcher.addWatch(this.snapshotPath(), 'snapshot', () => { void this.onExternalSnapshotChange(); });
+        this.registerInterval(window.setInterval(() => { void this.cacheWatcher.tick(); }, 5000));
 
         this.addSettingTab(new TaskGraphSettingTab(this.app, this));
         this.ribbonIconElement = this.addRibbonIcon('network', 'Open task graph', () => { void this.activateView(); });
