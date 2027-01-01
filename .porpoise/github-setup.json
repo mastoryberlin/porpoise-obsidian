@@ -6,6 +6,7 @@
     "id": "PVT_kwDOAymJMM4Bn6R4",
     "statusField": {
       "id": 429701962,
+      "nodeId": "PVTSSF_lADOAymJMM4Bn6R4zhmcu0o",
       "options": [
         {
           "name": "Backlog",
@@ -32,12 +33,12 @@
           "id": "95c958a9"
         },
         {
-          "name": "Merged",
-          "id": "df73e18b"
-        },
-        {
           "name": "Done",
           "id": "98236657"
+        },
+        {
+          "name": "Merged",
+          "id": "df73e18b"
         }
       ]
     }
@@ -47,7 +48,8 @@
       "autocomplete",
       "dry",
       "graph",
-      "porpoise"
+      "porpoise",
+      "simple"
     ]
   }
 }

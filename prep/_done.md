@@ -42,3 +42,14 @@ Implement this feature still missing from the Task Graph feature: path-based fil
 1. clicking the "task checkbox" should toggle the task's location between {original-note} and `_done.md`, effectively toggling its status as well
 2. move the GH issue link (when it exists) to the left of the file source link (bottom-right corner of task nodes)
 3. when there is *no* GH issue link present, display a button (looking similar to the GH link) labeled "Mark as ready" that quickly appends an exclamation mark `!` to the end of the task title so the task gets picked up by `por prep` / `por watch`; and while it hasn't been picked up yet, relabel the button "Mark as not ready" and have it remove that character from the title
+
+# hide tasks in `_re.md` from the graph [#13](https://github.com/mastoryberlin/porpoise-obsidian/issues/13)
+- no configurable filter: these auto-generated tasks should just never clutter the graph
+
+# improve mouse handling for pan+zoom of the canvas [#11](https://github.com/mastoryberlin/porpoise-obsidian/issues/11)
+- [x] left click: select node
+- [x] right click: context menu
+- [x] left drag: draw box for multi-selection
+- [ ] *right* drag: pan the canvas ->currently needs to be dragged with the middle button/mouse wheel
+- [ ] wheel: zoom the canvas ->currently pans vertically (horizontally with Shift), while zoom needs Ctrl -->swap Ctrl+Wheel and plain Wheel so it zooms without control keys, and v-pans with Ctrl
+- [ ] wheel click: fit into view (currently not handled)

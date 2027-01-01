@@ -183,11 +183,12 @@
         "autocomplete",
         "dry",
         "graph",
-        "porpoise"
+        "porpoise",
+        "simple"
       ]
     },
     "labelCombo": {
-      "pattern": "^(?:autocomplete|dry|graph|porpoise)+(,(?:autocomplete|dry|graph|porpoise)+)*$"
+      "pattern": "^(?:autocomplete|dry|graph|porpoise|simple)+(,(?:autocomplete|dry|graph|porpoise|simple)+)*$"
     },
     "status": {
       "type": "string",
@@ -198,8 +199,8 @@
         "Ready for pick-up",
         "In progress",
         "Review and test",
-        "Merged",
-        "Done"
+        "Done",
+        "Merged"
       ]
     },
     "assignee": {
