@@ -1,5 +1,5 @@
 import { Plugin } from 'obsidian';
-import { PathAutocompleteSuggest } from './autocomplete/pathSuggest';
+import { PathAutocompleteSuggest } from './features/autocomplete/pathSuggest';
 import {
 	DEFAULT_PATH_SETTINGS,
 	PathSettings,
